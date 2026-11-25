@@ -31,7 +31,7 @@ This page covers what all components share. Each component then has its own page
   - no hex, `rgb()` or `hsl()` colours and no physical `left/right` properties in kit SCSS;
   - `label:` / `title:` / `description:` / `placeholder:` string literals go through `__()`.
 
-  Run it with `bench --site whatsapp.dev.sanad.digital run-tests --module whatsapp_next.tests.test_kit_portability`.
+  Run it with `bench --site your-site.local run-tests --module whatsapp_next.tests.test_kit_portability`.
 
 **One known dependency outside the folder:** the kit's SCSS draws with the product palette
 (`--whatsapp-background`, `--whatsapp-surface`, `--whatsapp-ink-*`, `--whatsapp-primary*`, `--whatsapp-success|wn|dg|nf-*`, `--whatsapp-shadow-*`, and

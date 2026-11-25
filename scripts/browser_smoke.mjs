@@ -5,7 +5,7 @@
 //   mkdir -p ~/pw && cd ~/pw && npm init -y && npm i playwright && npx playwright install chromium
 //   (Chromium needs the system libraries: `npx playwright install-deps chromium` or apt.)
 // Run from that folder so `playwright` resolves:
-//   SMOKE_HOST=https://whatsapp.dev.sanad.digital SMOKE_USER=kit-shot@example.com \
+//   SMOKE_HOST=https://your-site.local SMOKE_USER=kit-shot@example.com \
 //   SMOKE_PASS=… node /path/to/apps/whatsapp_next/scripts/browser_smoke.mjs routes.json [en|ar] [width]
 // `routes.json`: [{name, route, pre?: [selector…], click?: selector}] — routes are `/app/<route>`.
 // The site name is mapped to 127.0.0.1 inside Chromium (`--host-resolver-rules`), so it works on
@@ -14,7 +14,7 @@
 import { chromium } from "playwright";
 import fs from "node:fs";
 
-const HOST = process.env.SMOKE_HOST || "https://whatsapp.dev.sanad.digital";
+const HOST = process.env.SMOKE_HOST || "http://localhost:8000";
 const USER = process.env.SMOKE_USER || "kit-shot@example.com";
 const PASS = process.env.SMOKE_PASS || "";
 const hostname = new URL(HOST).hostname;

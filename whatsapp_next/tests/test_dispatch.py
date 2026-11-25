@@ -669,10 +669,10 @@ class TestDispatch(IntegrationTestCase):
 			self.assertIn(P1, first.content)  # no contact and no known name: the number
 
 			if number:
-				frappe.db.set_value("WhatsApp Number", number.name, "saved_name", "Sanad Test")
+				frappe.db.set_value("WhatsApp Number", number.name, "saved_name", "Test Contact")
 			else:
 				frappe.get_doc(
-					{"doctype": "WhatsApp Number", "phone_e164": P2, "phone": P2, "saved_name": "Sanad Test"}
+					{"doctype": "WhatsApp Number", "phone_e164": P2, "phone": P2, "saved_name": "Test Contact"}
 				).insert(ignore_permissions=True)
 			user = ff.ensure_service_user()
 			ensure_settings(command_service_user=user)
@@ -683,14 +683,14 @@ class TestDispatch(IntegrationTestCase):
 			)
 			dispatch.apply_status(named, "Sent", provider_message_id="pm-named-2")
 			second = rows()[-1]
-			self.assertIn("<b>Sanad Test</b>: Second", second.content)
+			self.assertIn("<b>Test Contact</b>: Second", second.content)
 			self.assertNotIn(P2, second.content)
 			self.assertEqual(second.owner, user)
 		finally:
 			if number:
 				frappe.db.set_value("WhatsApp Number", number.name, "saved_name", number.saved_name)
 			else:
-				frappe.db.delete("WhatsApp Number", {"phone_e164": P2, "saved_name": "Sanad Test"})
+				frappe.db.delete("WhatsApp Number", {"phone_e164": P2, "saved_name": "Test Contact"})
 			frappe.db.delete("Comment", {"reference_doctype": "ToDo", "reference_name": todo.name})
 			frappe.delete_doc("ToDo", todo.name, force=True, ignore_permissions=True)
 

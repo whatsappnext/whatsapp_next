@@ -25,7 +25,7 @@
 #     before the document is submitted, and after every scenario the rows this run caused are
 #     scanned (a foreign open one is cancelled and the run stops);
 #   * device: only WA-DEV-014; at most 60 real messages for the whole task, send actions ≥ 8 s apart;
-#   * accounting documents only in `SANAD Digital (Demo)`; nothing pre-existing is cancelled.
+#   * accounting documents only in the company named by `WA_DEMO_COMPANY`; nothing pre-existing is cancelled.
 #     Every record created carries `E2E-BIZ` where the DocType has a free-text field and is listed
 #     in state.json; `cleanup` disables the notifications / alerts and restores the owner's one.
 
@@ -45,7 +45,8 @@ import live_e2e as base
 from live_e2e import ApiError, BudgetError, Engine, GuardError, Scenario
 
 MARK = "E2E-BIZ"
-COMPANY = "SANAD Digital (Demo)"
+# the demo company on the site the script runs on
+COMPANY = os.environ.get("WA_DEMO_COMPANY") or sys.exit("Set WA_DEMO_COMPANY to the name of the demo company on the site")
 ABBR = "SDD"
 DEVICE = base.DEVICE
 SENDER = "+967782309999"
@@ -71,7 +72,7 @@ USER_ROLES = (
 USER_TZ = "Asia/Aden"
 WAREHOUSE = f"Stores - {ABBR}"
 TAX_TEMPLATE = f"Yemen Tax - {ABBR}"
-LETTER_HEAD = f"{MARK} ترويسة سند الرقمية"
+LETTER_HEAD = f"{MARK} ترويسة النور للتجارة"
 RECEIPT_FORMAT = f"{MARK} سند قبض"
 ITEM_GROUP = "منظومات الطاقة الشمسية"
 SUPPLIER = "مؤسسة الشروق لاستيراد أنظمة الطاقة"
@@ -154,7 +155,7 @@ COND_PAYMENT = (
 	f'doc.company == "{COMPANY}" and doc.payment_type == "Receive" and doc.party in ({_cond_customers})'
 )
 
-SIGN = "\n\n*سند الرقمية* — حلول الطاقة الشمسية\nصنعاء، شارع الستين · واتساب 782309999"
+SIGN = "\n\n*النور للتجارة* — حلول الطاقة الشمسية\nصنعاء، شارع الستين · واتساب 782309999"
 
 TEMPLATES = {
 	f"{MARK} إشعار فاتورة مبيعات": (
@@ -269,9 +270,9 @@ RECEIPT_HTML = """{% if letter_head and not no_letterhead %}<div class="letter-h
 </div>"""
 
 LETTER_HEAD_HTML = """<table dir="rtl" style="width:100%; font-family: 'DejaVu Sans', sans-serif; border-bottom: 2px solid #f2b632; margin-bottom: 10px;"><tr>
-<td style="padding: 4px 0;"><div style="font-size: 20px; font-weight: bold; color: #173561;">سند الرقمية للتجارة وحلول الطاقة الشمسية</div>
+<td style="padding: 4px 0;"><div style="font-size: 20px; font-weight: bold; color: #173561;">النور للتجارة وحلول الطاقة الشمسية</div>
 <div style="font-size: 11px; color: #5b6b7d;">ألواح · بطاريات · انفرترات · تركيب وصيانة</div></td>
-<td style="text-align: left; font-size: 11px; color: #5b6b7d;">صنعاء — شارع الستين الغربي<br>هاتف / واتساب: <span dir="ltr">+967 782 309 999</span><br>sales@sanad.digital</td>
+<td style="text-align: left; font-size: 11px; color: #5b6b7d;">صنعاء — شارع الستين الغربي<br>هاتف / واتساب: <span dir="ltr">+967 782 309 999</span><br>sales@example.com</td>
 </tr></table>"""
 
 
@@ -2233,7 +2234,7 @@ class Biz(Engine):
 					(x.get("message_type"), x.get("mime_type"), x.get("file_name")),
 				)
 			else:
-				self.check_text(sc, tag, x.get("body"), ["للطلب أو الاستفسار", "سند الرقمية"])
+				self.check_text(sc, tag, x.get("body"), ["للطلب أو الاستفسار", "النور للتجارة"])
 		rows = self.fresh().get_all(
 			"WhatsApp Log",
 			filters={"campaign": camp},
@@ -3035,7 +3036,7 @@ ALL = [
 
 def main() -> int:
 	ap = argparse.ArgumentParser(description=__doc__)
-	ap.add_argument("--site", default="whatsapp.dev.sanad.digital")
+	ap.add_argument("--site", required=True)
 	ap.add_argument("--base", default="http://127.0.0.1:8000")
 	ap.add_argument("--out", required=True)
 	ap.add_argument("--pw-dir", default=os.environ.get("E2E_PW_DIR"))

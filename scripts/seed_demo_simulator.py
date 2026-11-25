@@ -8,8 +8,8 @@ Dev sites only — it writes real documents. Run it from the bench:
 
     cd /home/snd/frappe-bench
     cp apps/whatsapp_next/scripts/seed_demo_simulator.py apps/whatsapp_next/whatsapp_next/_seed_s.py
-    bench --site whatsapp.dev.sanad.digital execute whatsapp_next._seed_s.run
-    bench --site whatsapp.dev.sanad.digital execute whatsapp_next._seed_s.clear   # to undo
+    bench --site your-site.local execute whatsapp_next._seed_s.run
+    bench --site your-site.local execute whatsapp_next._seed_s.clear   # to undo
     rm apps/whatsapp_next/whatsapp_next/_seed_s.py
 
 Everything it creates carries `DEMOSIM-` in `client_ref` (messages) or the `DEMOSIM` prefix in its

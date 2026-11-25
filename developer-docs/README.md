@@ -25,7 +25,7 @@ What it does:
 | Frappe / ERPNext | v16 (developed on Frappe 16.28.0, ERPNext 16.29.0). `required_apps = ["frappe", "erpnext"]` |
 | Python | `>=3.10` (`pyproject.toml`). The dev bench runs 3.14, so avoid syntax that needs 3.12 or later (R-003) |
 | Extra Python dependencies | `openpyxl`, `vobject` (Excel and vCard import in the ContactPicker) |
-| License | MIT, © Sanad Digital. See [LICENSE](LICENSE) |
+| License | MIT, © WhatsappNext. See [LICENSE](LICENSE) |
 
 ## The system in five minutes
 

@@ -4,9 +4,9 @@
 
 app_name = "whatsapp_next"
 app_title = "WhatsappNext"
-app_publisher = "Sanad Digital"
+app_publisher = "WhatsappNext"
 app_description = "WhatsApp integration for ERPNext built on a provider abstraction (SND Platform first)"
-app_email = "sanad@digital.info"
+app_email = "hello@whatsappnext.app"
 app_license = "mit"
 
 required_apps = ["frappe", "erpnext"]

@@ -284,7 +284,7 @@ The site's companies for the contact form's Company field (`name` and `company_n
 **Returns**
 
 ```json
-[{ "name": "Sanad", "title": "Sanad Digital" }]
+[{ "name": "Al Noor", "title": "Al Noor Trading" }]
 ```
 
 **Realtime:** none.

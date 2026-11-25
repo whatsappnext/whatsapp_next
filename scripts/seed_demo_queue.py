@@ -9,8 +9,8 @@ Dev sites only — it writes real documents. Run it from the bench:
 
     cd /home/snd/frappe-bench
     cp apps/whatsapp_next/scripts/seed_demo_queue.py apps/whatsapp_next/whatsapp_next/_seed_q.py
-    bench --site whatsapp.dev.sanad.digital execute whatsapp_next._seed_q.run
-    bench --site whatsapp.dev.sanad.digital execute whatsapp_next._seed_q.clear   # to undo
+    bench --site your-site.local execute whatsapp_next._seed_q.run
+    bench --site your-site.local execute whatsapp_next._seed_q.clear   # to undo
     rm apps/whatsapp_next/whatsapp_next/_seed_q.py
 
 Everything it creates carries `DEMOQ-` in `client_ref`, so `clear()` can take it all back out.

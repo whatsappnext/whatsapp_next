@@ -1,4 +1,4 @@
-# Copyright (c) 2026, SANAD Digital and contributors
+# Copyright (c) 2026, WhatsappNext and contributors
 # For license information, please see license.txt
 
 # Module role: a WhatsApp status post — thin: what may be edited and when. Posting, scheduling,

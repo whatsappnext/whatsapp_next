@@ -137,7 +137,7 @@ Column choices for the `Report Column` recipient type.
 **Realtime:** none.
 
 ```js
-const cols = await whatsapp.ui.call("alerts.get_report_columns", { report: "Accounts Receivable", filters: { company: "Sanad" } });
+const cols = await whatsapp.ui.call("alerts.get_report_columns", { report: "Accounts Receivable", filters: { company: "Demo Company" } });
 ```
 
 ---

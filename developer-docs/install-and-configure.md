@@ -148,7 +148,7 @@ redirect off, clear the field (Settings → Onboarding).
 
 | Key | Where | Default | Meaning |
 |---|---|---|---|
-| `whatsapp_platform_base_url` | site or common config | `https://w-platform.dev.sanad.digital` (`registry.DEFAULT_PLATFORM_BASE_URL`) | The platform address used when `WhatsApp Settings.platform_base_url` is empty (D-103). Every site of the product talks to the same platform, so set it once per bench. Settings wins when set (for example to point one site at staging). The address is never copied into Settings (D-128). |
+| `whatsapp_platform_base_url` | site or common config | `https://whatsappnext.app` (`registry.PROD_PLATFORM_BASE_URL`; a site in developer mode uses the development platform) | The platform address used when `WhatsApp Settings.platform_base_url` is empty (D-103). Every site of the product talks to the same platform, so set it once per bench. Settings wins when set (for example to point one site at staging). The address is never copied into Settings (D-128). |
 | `whatsapp_webhook_base_url` | site config | `frappe.utils.get_url()` | The public https base the platform should deliver webhooks to, when the site's own URL is private or behind a tunnel (D-119) |
 
 ```bash

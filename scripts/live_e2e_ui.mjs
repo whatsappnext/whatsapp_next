@@ -12,7 +12,7 @@
 import { chromium } from "playwright";
 import fs from "node:fs";
 
-const HOST = process.env.E2E_HOST || "https://whatsapp.dev.sanad.digital";
+const HOST = process.env.E2E_HOST || "http://localhost:8000";
 const USER = process.env.E2E_USER;
 const PASS = process.env.E2E_PASS;
 const OUT = process.env.E2E_OUT || "shots";

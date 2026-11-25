@@ -1,4 +1,4 @@
-# Copyright (c) 2026, Sanad Digital and Contributors
+# Copyright (c) 2026, WhatsappNext and contributors
 # See license.txt
 
 # import frappe

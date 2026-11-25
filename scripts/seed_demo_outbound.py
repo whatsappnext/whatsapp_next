@@ -8,7 +8,7 @@ Run it from the bench:
 
     cd /home/snd/frappe-bench
     cp apps/whatsapp_next/scripts/seed_demo_outbound.py apps/whatsapp_next/whatsapp_next/_seed.py
-    bench --site whatsapp.dev.sanad.digital execute whatsapp_next._seed.run
+    bench --site your-site.local execute whatsapp_next._seed.run
     rm apps/whatsapp_next/whatsapp_next/_seed.py
 
 Reference documents are only linked when they exist, because the Dynamic Link is validated.

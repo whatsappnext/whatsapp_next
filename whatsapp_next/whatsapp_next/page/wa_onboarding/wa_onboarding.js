@@ -142,7 +142,7 @@ frappe.provide("whatsapp_next.onboarding");
 			eyebrow: __("Your customers are waiting for your messages"),
 			headline: __("Every invoice delivered, and read."),
 			lead: __("Sign in to watch your messages leave ERPNext and get read by your customers, with your balance and devices on one screen."),
-			points: [__("Messages go out on their own, from your documents"), __("The read ticks tell you who opened it, and when"), __("The SANAD team is with you from your first message")],
+			points: [__("Messages go out on their own, from your documents"), __("The read ticks tell you who opened it, and when"), __("The WhatsappNext team is with you from your first message")],
 		},
 		reset: {
 			eyebrow: __("Account recovery"),
@@ -342,8 +342,8 @@ frappe.provide("whatsapp_next.onboarding");
 
 					<div class="whatsapp-onboarding__brand-foot">
 						<div class="whatsapp-onboarding__chips">
-							<a class="whatsapp-onboarding__chip" href="https://sanad.digital/whatsapp-erpnext" target="_blank" rel="noopener">${render_icon("link", "xs")}${escape_html(__("Website and documentation"))}</a>
-							<a class="whatsapp-onboarding__chip" href="https://github.com/sanad-digital" target="_blank" rel="noopener">${render_icon("code", "xs")}${escape_html(__("Open source"))}</a>
+							<a class="whatsapp-onboarding__chip" href="https://whatsappnext.app" target="_blank" rel="noopener">${render_icon("link", "xs")}${escape_html(__("Website and documentation"))}</a>
+							<a class="whatsapp-onboarding__chip" href="https://github.com/whatsappnext/whatsapp_next" target="_blank" rel="noopener">${render_icon("code", "xs")}${escape_html(__("Open source"))}</a>
 						</div>
 						<p class="whatsapp-onboarding__support">${with_support(__("Need help? Write to support at {0}", [SUPPORT_SLOT]))}</p>
 						<p class="whatsapp-onboarding__rights">${escape_html(__("WhatsappNext · all rights reserved"))}</p>
@@ -689,7 +689,7 @@ frappe.provide("whatsapp_next.onboarding");
 			// without section rules, the coupon opens on demand, and the verbs stay pinned at the
 			// bottom of the window. The required stars say what the rules used to.
 			const $grid = $('<div class="whatsapp-onboarding__grid whatsapp-onboarding__grid--signup"></div>').appendTo($card);
-			$grid.append(field_html({ id: "whatsapp-onboarding-org", label: __("Company name"), placeholder: __("Sanad Trading Company"), value: this.f.org, autocomplete: "organization", required: true, extra: 'data-f="org"' }));
+			$grid.append(field_html({ id: "whatsapp-onboarding-org", label: __("Company name"), placeholder: __("Al Noor Trading Company"), value: this.f.org, autocomplete: "organization", required: true, extra: 'data-f="org"' }));
 			$grid.append(this.sector_html());
 			$grid.append(field_html({ id: "whatsapp-onboarding-person", label: __("Your name"), placeholder: __("Abdullah Al-Fahd"), value: this.f.person, autocomplete: "name", required: true, extra: 'data-f="person"' }));
 			$grid.append(field_html({ id: "whatsapp-onboarding-email", label: __("Email (optional)"), type: "email", dir: "ltr", placeholder: "email@company.com", value: this.f.email, autocomplete: "email", extra: 'data-f="email"' }));

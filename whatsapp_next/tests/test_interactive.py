@@ -35,7 +35,7 @@ class TestInteractive(IntegrationTestCase):
 				"buttons": [
 					{"text": "Yes"},
 					{"text": "Yes"},
-					{"type": "url", "text": "Site", "url": "https://sanad.digital"},
+					{"type": "url", "text": "Site", "url": "https://whatsappnext.app"},
 				],
 			},
 		)

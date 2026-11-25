@@ -1015,12 +1015,12 @@ From the bench root (`/home/snd/frappe-bench`), on the development site:
 
 ```bash
 # the app's own provider tests
-bench --site whatsapp.dev.sanad.digital run-tests --app whatsapp_next --module whatsapp_next.tests.test_providers_base
-bench --site whatsapp.dev.sanad.digital run-tests --app whatsapp_next --module whatsapp_next.tests.test_registry
-bench --site whatsapp.dev.sanad.digital run-tests --app whatsapp_next --module whatsapp_next.tests.test_snd_platform
+bench --site your-site.local run-tests --app whatsapp_next --module whatsapp_next.tests.test_providers_base
+bench --site your-site.local run-tests --app whatsapp_next --module whatsapp_next.tests.test_registry
+bench --site your-site.local run-tests --app whatsapp_next --module whatsapp_next.tests.test_snd_platform
 
 # your provider
-bench --site whatsapp.dev.sanad.digital run-tests --app my_app --module my_app.tests.test_acme_provider
+bench --site your-site.local run-tests --app my_app --module my_app.tests.test_acme_provider
 ```
 
 The site needs `allow_tests` in its `site_config.json`. Prefer `--module` runs: two full

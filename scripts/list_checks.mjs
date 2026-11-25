@@ -12,7 +12,7 @@
 
 import { chromium } from "playwright";
 
-const HOST = process.env.SMOKE_HOST || "https://whatsapp.dev.sanad.digital";
+const HOST = process.env.SMOKE_HOST || "http://localhost:8000";
 const USER = process.env.SMOKE_USER || "kit-shot@example.com";
 const PASS = process.env.SMOKE_PASS || "";
 const ROUTE = process.env.SMOKE_ROUTE || "whatsapp-log";

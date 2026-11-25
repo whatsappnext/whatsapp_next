@@ -29,7 +29,7 @@ ERPNext, and let your customers ask for their own balance with one word.
 WhatsappNext is a Frappe app that connects ERPNext to WhatsApp. It adds a **WhatsApp** workspace
 to the Desk with its own screens: devices, outbound and inbound messages, the send queue,
 campaigns, templates, notifications and commands. Messages go out through the
-[WhatsappNext platform](https://whatsappnext.app) by Sanad Digital. The app talks to the platform
+[WhatsappNext platform](https://whatsappnext.app). The app talks to the platform
 through a provider layer, so another provider can be added without touching the rest.
 
 ERPNext stays the system of record: every message, every delivery and read receipt, and every
@@ -188,7 +188,7 @@ The full picture is in [developer-docs/architecture.md](developer-docs/architect
 
 ```bash
 cd $PATH_TO_YOUR_BENCH
-bench get-app https://github.com/SANAD-Digital/whatsapp_next --branch version-16   # version-15 on Frappe 15
+bench get-app https://github.com/whatsappnext/whatsapp_next --branch version-16   # version-15 on Frappe 15
 bench --site <site> install-app whatsapp_next
 bench --site <site> migrate
 bench build --app whatsapp_next
@@ -293,7 +293,7 @@ developer-docs/             developer documentation
 
 ## License
 
-The code is released under the [MIT License](license.txt), © 2026 Sanad Digital.
+The code is released under the [MIT License](license.txt), © 2026 WhatsappNext.
 
 The fonts in `brand/fonts/` and `whatsapp_next/public/fonts/` are under the SIL Open Font License
 1.1. The feature icons in this README are drawn from [Lucide](https://lucide.dev) (ISC License).
@@ -304,5 +304,5 @@ WhatsApp LLC or Meta Platforms, Inc.
 <div align="center">
 <br>
 <img src="brand/icon/app-icon.svg" width="40" alt=""><br>
-<sub>Made by <a href="https://sanad.digital">Sanad Digital</a></sub>
+<sub><a href="https://whatsappnext.app">whatsappnext.app</a></sub>
 </div>

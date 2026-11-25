@@ -30,7 +30,7 @@
 
 واتساب نكست تطبيق على فرابي يربط ERPNext بواتساب. يضيف إلى النظام مساحة عمل باسم **الواتساب**
 فيها شاشاته: الأجهزة، والصادر والوارد، وطابور الإرسال، والحملات، والقوالب، والإشعارات، والأوامر.
-تخرج الرسائل عبر [منصة واتساب نكست](https://whatsappnext.app) من سند الرقمية. والتطبيق يكلّم
+تخرج الرسائل عبر [منصة واتساب نكست](https://whatsappnext.app). والتطبيق يكلّم
 المنصة من خلال طبقة مزوّدين، فيمكن إضافة مزوّد آخر دون تغيير بقية التطبيق.
 
 نظامك هو المرجع: كل رسالة، وكل إشعار وصول وقراءة، وكل رد، يُحفظ في موقعك أنت.
@@ -187,7 +187,7 @@ flowchart RL
 
 ```bash
 cd $PATH_TO_YOUR_BENCH
-bench get-app https://github.com/SANAD-Digital/whatsapp_next --branch version-16   # version-15 على فرابي 15
+bench get-app https://github.com/whatsappnext/whatsapp_next --branch version-16   # version-15 على فرابي 15
 bench --site <site> install-app whatsapp_next
 bench --site <site> migrate
 bench build --app whatsapp_next
@@ -283,7 +283,7 @@ bench --site <site> run-tests --app whatsapp_next
 
 ## الترخيص
 
-الكود منشور برخصة [MIT](license.txt)، © 2026 سند الرقمية (Sanad Digital).
+الكود منشور برخصة [MIT](license.txt)، © 2026 واتساب نكست (WhatsappNext).
 
 الخطوط في `brand/fonts/` و`whatsapp_next/public/fonts/` برخصة SIL Open Font License 1.1.
 وأيقونات المزايا في هذه الصفحة من [Lucide](https://lucide.dev) برخصة ISC.
@@ -296,5 +296,5 @@ Meta Platforms, Inc.، ولا معتمداً منهما.
 <div align="center">
 <br>
 <img src="brand/icon/app-icon.svg" width="40" alt=""><br>
-<sub>من <a href="https://sanad.digital">سند الرقمية</a></sub>
+<sub><a href="https://whatsappnext.app">whatsappnext.app</a></sub>
 </div>

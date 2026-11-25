@@ -133,7 +133,7 @@ installed yet by `server_script`.
   "params": [
     { "name": "company", "fieldtype": "Link", "options": "Company", "required": false, "source": "command",
       "default": "@default_company", "defaults_by_lang": {}, "label": "الشركة", "select_options": null,
-      "depends_on": null, "value": "SANAD Digital (Demo)", "vars": [] },
+      "depends_on": null, "value": "Demo Company", "vars": [] },
     { "name": "msg_result", "fieldtype": "Template", "…": "…", "default": "*رصيد حسابكم*\n…",
       "value": null, "vars": [{ "name": "balance_formatted", "label": "…", "messages": ["msg_result"] }] }
   ],
@@ -445,7 +445,7 @@ override them per command (`settings_overrides`, `templates`); see the
 **Returns** — every stored value after the save:
 
 ```json
-{ "values": { "company": "SANAD Digital (Demo)", "msg_result": { "ar": "رصيدك: {{ balance_formatted }}" } } }
+{ "values": { "company": "Demo Company", "msg_result": { "ar": "رصيدك: {{ balance_formatted }}" } } }
 ```
 
 **Errors:** `WANotFoundError` (404) — not installed; `WAValidationError` (417) — `values must be an
@@ -456,7 +456,7 @@ object`, `Unknown parameters of function …`, or a value of the wrong type / no
 ```bash
 curl -X POST "https://site/api/method/whatsapp_next.api.v1.functions.save_values" \
   -H "Authorization: token <api_key>:<api_secret>" -H "Content-Type: application/json" \
-  -d '{"function_key": "party_balance", "values": {"company": "SANAD Digital (Demo)"}}'
+  -d '{"function_key": "party_balance", "values": {"company": "Demo Company"}}'
 ```
 
 ---

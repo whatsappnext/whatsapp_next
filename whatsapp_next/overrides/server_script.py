@@ -1,4 +1,4 @@
-# Copyright (c) 2026, SANAD Digital and contributors
+# Copyright (c) 2026, WhatsappNext and contributors
 # For license information, please see license.txt
 
 """A command function (a Server Script whose API method starts with `wa_fn_`) runs only when the

@@ -52,8 +52,8 @@ LEFT_TO_RIGHT_MARK = "\u200e"
 
 
 def keep_latin_text_upright(html_text: str) -> str:
-	"""A right-to-left page with a Latin text in it («SANAD Digital (Demo)», «Grant Plastics
-	Ltd.») printed its end punctuation on the wrong side: «(SANAD Digital (Demo», «.Grant Plastics
+	"""A right-to-left page with a Latin text in it («ACME Trading (Demo)», «Grant Plastics
+	Ltd.») printed its end punctuation on the wrong side: «(ACME Trading (Demo», «.Grant Plastics
 	Ltd» (owner, 2026-11-17). Every text with Latin letters and no right-to-left ones is held
 	between two left-to-right marks, which settle the punctuation at its ends; tags, styles and
 	scripts are left as they are."""

@@ -11,8 +11,8 @@ Dev sites only — it writes real documents. Run it from the bench:
 
     cd /home/snd/frappe-bench
     cp apps/whatsapp_next/scripts/seed_demo_contacts.py apps/whatsapp_next/whatsapp_next/_seed_c.py
-    bench --site whatsapp.dev.sanad.digital execute whatsapp_next._seed_c.run
-    bench --site whatsapp.dev.sanad.digital execute whatsapp_next._seed_c.clear   # to undo
+    bench --site your-site.local execute whatsapp_next._seed_c.run
+    bench --site your-site.local execute whatsapp_next._seed_c.clear   # to undo
     rm apps/whatsapp_next/whatsapp_next/_seed_c.py
 
 Every contact it creates carries `department = "DEMOC"`, a field this screen never reads, so

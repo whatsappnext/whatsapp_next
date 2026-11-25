@@ -1,4 +1,4 @@
-# Copyright (c) 2026, SANAD Digital and contributors
+# Copyright (c) 2026, WhatsappNext and contributors
 # For license information, please see license.txt
 
 """The country a user is in, read from their network: every phone field opens on its dial code

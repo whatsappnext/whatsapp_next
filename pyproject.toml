@@ -1,7 +1,7 @@
 [project]
 name = "whatsapp_next"
 authors = [
-    { name = "Sanad Digital", email = "sanad@digital.info"}
+    { name = "WhatsappNext", email = "hello@whatsappnext.app"}
 ]
 description = "WhatsApp integration for ERPNext built on a provider abstraction (SND Platform first)"
 requires-python = ">=3.10"

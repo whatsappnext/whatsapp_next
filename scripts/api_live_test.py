@@ -2,7 +2,7 @@
 # routing, real authentication (API keys and a cookie session), real serialization and HTTP codes.
 #
 #   cd ~/frappe-bench
-#   env/bin/python apps/whatsapp_next/scripts/api_live_test.py --site whatsapp.dev.sanad.digital
+#   env/bin/python apps/whatsapp_next/scripts/api_live_test.py --site your-site.local
 #
 # What it checks, for every function decorated with `api_endpoint`:
 #   1. roles    — Guest, a website user, a desk user with no WhatsApp role and every WhatsApp role
@@ -664,7 +664,7 @@ def check_csrf(ctx: Ctx) -> None:
 
 def main() -> int:
 	ap = argparse.ArgumentParser()
-	ap.add_argument("--site", default="whatsapp.dev.sanad.digital")
+	ap.add_argument("--site", required=True)
 	ap.add_argument("--base", default="http://127.0.0.1:8000")
 	ap.add_argument(
 		"--only", nargs="*", default=None, help="sections: gates inputs errors record rest webhook csrf"

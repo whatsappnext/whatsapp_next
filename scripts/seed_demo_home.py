@@ -13,8 +13,8 @@ Dev sites only. Run it from the bench:
 
     cd /home/snd/frappe-bench
     cp apps/whatsapp_next/scripts/seed_demo_home.py apps/whatsapp_next/whatsapp_next/_seed_h.py
-    bench --site whatsapp.dev.sanad.digital execute whatsapp_next._seed_h.run
-    bench --site whatsapp.dev.sanad.digital execute whatsapp_next._seed_h.clear   # to undo
+    bench --site your-site.local execute whatsapp_next._seed_h.run
+    bench --site your-site.local execute whatsapp_next._seed_h.clear   # to undo
     rm apps/whatsapp_next/whatsapp_next/_seed_h.py
 """
 

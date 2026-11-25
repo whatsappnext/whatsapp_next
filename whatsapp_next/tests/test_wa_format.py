@@ -19,7 +19,7 @@ class TestWaFormat(unittest.TestCase):
 
 	def test_keeps_what_is_already_right_or_not_formatting(self):
 		for text in (
-			"*سند الرقمية*",
+			"*مؤسسة النور*",
 			"_مائل_ و *عريض*",
 			"2 * 3 * 4",
 			"file_name and user_id",

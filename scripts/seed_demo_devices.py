@@ -10,8 +10,8 @@ Dev sites only — it writes real documents. Run it from the bench:
 
     cd /home/snd/frappe-bench
     cp apps/whatsapp_next/scripts/seed_demo_devices.py apps/whatsapp_next/whatsapp_next/_seed_d.py
-    bench --site whatsapp.dev.sanad.digital execute whatsapp_next._seed_d.run
-    bench --site whatsapp.dev.sanad.digital execute whatsapp_next._seed_d.clear   # to undo
+    bench --site your-site.local execute whatsapp_next._seed_d.run
+    bench --site your-site.local execute whatsapp_next._seed_d.clear   # to undo
     rm apps/whatsapp_next/whatsapp_next/_seed_d.py
 
 Every device it creates carries `DEMOD-` in `platform_device`, and its messages hang off those

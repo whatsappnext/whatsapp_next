@@ -1,4 +1,4 @@
-# Copyright (c) 2026, Sanad Digital and contributors
+# Copyright (c) 2026, WhatsappNext and contributors
 # For license information, please see license.txt
 
 # Module role: one chat a WhatsApp Settings list names — a number (E.164) or a group (its JID),

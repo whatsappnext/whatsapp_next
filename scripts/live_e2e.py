@@ -1777,7 +1777,7 @@ ALL = [
 
 def main() -> int:
 	ap = argparse.ArgumentParser(description=__doc__)
-	ap.add_argument("--site", default="whatsapp.dev.sanad.digital")
+	ap.add_argument("--site", required=True)
 	ap.add_argument("--base", default="http://127.0.0.1:8000")
 	ap.add_argument("--out", required=True, help="results, state.json and shots/ go here")
 	ap.add_argument(
