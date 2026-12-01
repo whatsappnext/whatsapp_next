@@ -275,24 +275,6 @@ body[data-route^="Form/WhatsApp "] {
 	}
 }
 
-// "Beta" beside the app's name in the sidebar header (`desk/beta_badge.js`): quiet on purpose —
-// a hint that the whole app is still in beta, not an alert.
-.whatsapp-beta {
-	display: inline-flex;
-	align-items: center;
-	margin-inline-start: 6px;
-	padding-inline: 7px;
-	border: 1px solid var(--whatsapp-primary-soft-border);
-	border-radius: 999px;
-	background: var(--whatsapp-primary-soft);
-	color: var(--whatsapp-primary-deep);
-	font-size: 11px;
-	font-weight: 600;
-	line-height: 15px;
-	vertical-align: 1px;
-	letter-spacing: 0.02em;
-}
-
 // (last in the file: the lists' rule above gives the column its bottom air)
 // The Pages that are lists end on their panel, as a Desk list does: the footer rests on the screen's
 // bottom edge, with no air under it
