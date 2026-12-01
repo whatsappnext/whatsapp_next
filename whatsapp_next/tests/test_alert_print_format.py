@@ -51,7 +51,11 @@ class TestAlertPrintFormat(IntegrationTestCase):
 		return name
 
 	def _letter_head(self):
+		"""A letter head of the test's own, removed afterwards with the site's default put back: on a
+		site with no other letter head, Frappe makes the first one the default, and a default left
+		pointing at a deleted letter head broke every other alert test (Frappe 15 container)."""
 		name = "AlertPF Letter Head"
+		default_before = frappe.db.get_value("Letter Head", {"is_default": 1}, "name")
 		if not frappe.db.exists("Letter Head", name):
 			frappe.get_doc(
 				{
@@ -59,9 +63,20 @@ class TestAlertPrintFormat(IntegrationTestCase):
 					"letter_head_name": name,
 					"source": "HTML",
 					"content": "<div>LH-ALERT</div>",
+					"is_default": 0,
 				}
 			).insert(ignore_permissions=True)
+		self.addCleanup(self._remove_letter_head, name, default_before)
 		return name
+
+	@staticmethod
+	def _remove_letter_head(name, default_before):
+		frappe.db.delete("Letter Head", {"name": name})
+		if default_before and frappe.db.exists("Letter Head", default_before):
+			frappe.db.set_value("Letter Head", default_before, "is_default", 1)
+			frappe.db.set_default("letter_head", default_before)
+		elif frappe.db.get_default("letter_head") == name:
+			frappe.db.set_default("letter_head", None)
 
 	def _alert(self, **values):
 		alert = frappe._dict(
