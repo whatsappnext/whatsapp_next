@@ -18,7 +18,7 @@ whatsapp_next.alerts.open = function (name, { on_saved } = {}) {
 		send_test: (payload, phone) => call_alerts_api("send_test", { payload, phone }),
 		make_file: (payload) => call_alerts_api("make_file", { payload }),
 		run_now: (n) => call_alerts_api("run_now", { name: n }),
-		search: (kind, txt) => call_alerts_api("search", { kind, txt: txt || "" }),
+		search: (kind, txt, extra) => call_alerts_api("search", Object.assign({ kind, txt: txt || "" }, extra || {})),
 		report_columns: (report, filters) => call_alerts_api("get_report_columns", { report, filters: filters || {} }),
 		report_info: (report) => call_alerts_api("get_report_info", { report }),
 		// only a connected device can send

@@ -6306,3 +6306,5 @@ read receipts blue ticks typing wait ban,قراءة مقروءة علامات ز
 Number behaviour of {0},سلوك الرقم {0},
 Saved for {0},حُفظ لـ {0},
 "Do not mark as read",لا تُعلَّم كمقروءة,
+"{0} is not a print format of report {1}. Choose one made for this report, written in Jinja.",{0} ليس قالب طباعة للتقرير {1}. اختر قالباً مصمماً لهذا التقرير، مكتوباً بـ Jinja.,
+(none),(لا يوجد),

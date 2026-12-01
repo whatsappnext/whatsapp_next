@@ -537,9 +537,37 @@ def report_file(
 	alert, columns: list[Any], rows: list[Any], filters: dict[str, Any]
 ) -> tuple[bytes, str, str, str]:
 	"""The file an alert attaches for these rows → `(content, file_name, mime_type, message_type)`:
-	its PNG when it asks for one and `wkhtmltoimage` is there, else its PDF."""
-	html_text = report_render.report_html(columns, rows, alert, filters=filters)
+	its own Print Format when it names one (a Jinja format of the alert's report, with the alert's
+	letter head) — as a PDF, or for a PNG alert its one page as a picture (a longer page stays a
+	PDF) — else the plain table: its PNG when it asks for one and `wkhtmltoimage` is there, else its
+	PDF. A Print Format that cannot draw these rows is logged, and the alert still goes with the
+	plain table (owner, 2026-12-01)."""
 	stem = frappe.scrub(alert.alert_name or "alert")
+	if alert.get("print_format") and alert.attachment_format in ("PDF", "PNG"):
+		from whatsapp_next.services import report_file as report_files
+
+		try:
+			content = report_files.render_report_with_print_format(
+				alert.print_format,
+				alert.report,
+				report_files._columns(columns),
+				rows,
+				filters,
+				alert.get("letter_head"),
+			)
+			if alert.attachment_format == "PNG":
+				from whatsapp_next.services.attachments import single_page_pdf_png
+
+				picture = single_page_pdf_png(content)
+				if picture:
+					return picture, f"{stem}.png", "image/png", "Image"
+			return content, f"{stem}.pdf", "application/pdf", "Document"
+		except Exception:
+			frappe.log_error(
+				title="WhatsApp alert: print format",
+				message=f"alert={alert.name} print_format={alert.print_format}\n{frappe.get_traceback()}",
+			)
+	html_text = report_render.report_html(columns, rows, alert, filters=filters)
 	content = report_render.report_png(html_text) if alert.attachment_format == "PNG" else None
 	if content:
 		return content, f"{stem}.png", "image/png", "Image"

@@ -44,6 +44,7 @@ class WhatsAppNotificationAlert(Document):
 		self.check_schedule()
 		self.check_json_fields()
 		self.check_attachment_format()
+		self.check_print_format_belongs_to_report()
 		self.normalize_recipients()
 		self.next_run_at = self.compute_next_run()
 
@@ -103,6 +104,26 @@ class WhatsAppNotificationAlert(Document):
 		if self.content_type == "Report" and self.attachment_format == "PNG" and not shutil.which(PNG_BINARY):
 			frappe.throw(
 				_("PNG attachments need {0} installed on the server; choose PDF or None").format(PNG_BINARY),
+				WAValidationError,
+			)
+
+	def check_print_format_belongs_to_report(self) -> None:
+		"""A chosen print format is one of the alert's report's own Jinja formats, the ones the
+		server can print (owner, 2026-12-01: any print format could be picked, and sending then
+		fell back to the plain table without a word)."""
+		if not self.get("print_format"):
+			return
+		from whatsapp_next.services.report_file import report_print_formats
+
+		if (
+			self.content_type != "Report"
+			or not self.report
+			or self.print_format not in report_print_formats(self.report)
+		):
+			frappe.throw(
+				_(
+					"{0} is not a print format of report {1}. Choose one made for this report, written in Jinja."
+				).format(self.print_format, self.report or _("(none)")),
 				WAValidationError,
 			)
 

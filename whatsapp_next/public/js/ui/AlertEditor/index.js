@@ -49,7 +49,7 @@ frappe.provide("whatsapp.ui");
 		 * @param {Function} [opts.set_enabled] — `(name, enabled)`
 		 * @param {Function} [opts.send_test] — `(payload, phone) → {phone_e164}`
 		 * @param {Function} [opts.run_now] — `(name)`
-		 * @param {Function} opts.search — `(kind, txt) → [{value, label, description}]`; kinds report · user · role · print_format · letter_head · language
+		 * @param {Function} opts.search — `(kind, txt, extra) → [{value, label, description}]`; kinds report · user · role · print_format · letter_head · language; a print format's `extra` is `{report}`, the report it prints
 		 * @param {Function} [opts.report_columns] — `(report, filters) → [{fieldname, label}]`
 		 * @param {Function} [opts.on_saved] — `(result)` after a save, a switch or a delete
 		 * @param {Function} [opts.on_close]
@@ -1392,7 +1392,9 @@ frappe.provide("whatsapp.ui");
 			const search_kind = kind;
 			const add_query = this.ui.add_q;
 			try {
-				const rows = await this.opts.search(search_kind, add_query);
+				// a print format is one of the chosen report's own
+				const extra = search_kind === "print_format" ? { report: (this.draft && this.draft.report) || "" } : undefined;
+				const rows = await this.opts.search(search_kind, add_query, extra);
 				if (this.ui.pick_open !== kind || this.ui.add_q !== add_query) return;
 				this.ui.results = rows || [];
 			} catch (err) {
@@ -1419,6 +1421,8 @@ frappe.provide("whatsapp.ui");
 				draft.builder = null;
 				draft.filters = [];
 				draft.filters_raw = null;
+				// another report's print format cannot print this one
+				draft.print_format = null;
 				this.ui.json_mode = false;
 				this.ui.report_defs = null;
 				this.ui.filter_mode = "loading";

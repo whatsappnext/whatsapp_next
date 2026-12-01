@@ -395,10 +395,24 @@ def _can_run(report: str) -> bool:
 # ---- pickers -------------------------------------------------------------------------------
 
 
-def search_editor_picker_options(kind: str, txt: str | None = None) -> list[dict[str, Any]]:
+def search_editor_picker_options(
+	kind: str, txt: str | None = None, report: str | None = None
+) -> list[dict[str, Any]]:
 	"""The editor's pickers: `report`, `user`, `role`, `print_format`, `letter_head`, `language` —
-	`[{value, label, description}]`, through `frappe.get_list` so the caller's permissions apply."""
+	`[{value, label, description}]`, through `frappe.get_list` so the caller's permissions apply. A
+	print format is one of `report`'s own Jinja formats (the ones the server can print, as for a
+	command's report reply); none before a report is chosen."""
 	txt = (txt or "").strip()
+	if kind == "print_format":
+		from whatsapp_next.services.report_file import report_print_formats
+
+		names = report_print_formats(report) if report else []
+		lower = txt.lower()
+		return [
+			{"value": name, "label": _(name), "description": _(report)}
+			for name in names
+			if not lower or lower in name.lower() or lower in _(name).lower()
+		][:20]
 	like = ("like", f"%{txt}%") if txt else None
 	if kind == "report":
 		rows = frappe.get_list(
@@ -439,15 +453,12 @@ def search_editor_picker_options(kind: str, txt: str | None = None) -> list[dict
 			limit_page_length=20,
 		)
 		return [{"value": r.name, "label": _(r.name), "description": None} for r in rows]
-	if kind in ("print_format", "letter_head", "language"):
+	if kind in ("letter_head", "language"):
 		doctype, field = {
-			"print_format": ("Print Format", "name"),
 			"letter_head": ("Letter Head", "name"),
 			"language": ("Language", "language_name"),
 		}[kind]
 		filters: dict[str, Any] = {}
-		if kind == "print_format":
-			filters["disabled"] = 0
 		if kind == "letter_head":
 			filters["disabled"] = 0
 		or_filters = {"name": like, field: like} if like else None

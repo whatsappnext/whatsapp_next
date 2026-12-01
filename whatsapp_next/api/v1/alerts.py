@@ -128,9 +128,10 @@ def delete_alert(name: str) -> dict[str, bool]:
 	methods=("GET", "POST"),
 	schema={"kind": {"enum": ["report", "user", "role", "print_format", "letter_head", "language"]}},
 )
-def search(kind: str, txt: str | None = None) -> list[dict[str, Any]]:
-	"""The editor's pickers (`alerts_editor.search`). P: Manager; the caller's own permissions."""
-	return alerts_editor.search_editor_picker_options(kind, txt)
+def search(kind: str, txt: str | None = None, report: str | None = None) -> list[dict[str, Any]]:
+	"""The editor's pickers (`alerts_editor.search`); a print format is one of `report`'s own. P:
+	Manager; the caller's own permissions."""
+	return alerts_editor.search_editor_picker_options(kind, txt, report=report)
 
 
 @api_endpoint(roles=MANAGER, methods=("GET", "POST"))

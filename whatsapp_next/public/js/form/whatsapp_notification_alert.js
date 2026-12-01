@@ -4,6 +4,12 @@
 // and Preview / Run now act on the saved alert.
 
 frappe.ui.form.on("WhatsApp Notification Alert", {
+	setup(frm) {
+		// the report's own Jinja print formats, the ones the server can print (owner, 2026-12-01)
+		frm.set_query("print_format", () => ({
+			filters: { print_format_for: "Report", report: frm.doc.report || "", print_format_type: "Jinja", disabled: 0 },
+		}));
+	},
 	refresh(frm) {
 		load_report_columns(frm);
 		load_token_reference(frm);
@@ -16,6 +22,8 @@ frappe.ui.form.on("WhatsApp Notification Alert", {
 	},
 	report(frm) {
 		load_report_columns(frm);
+		// another report's print format cannot print this one
+		if (frm.doc.print_format) frm.set_value("print_format", null);
 	},
 	filters_json(frm) {
 		load_report_columns(frm);
