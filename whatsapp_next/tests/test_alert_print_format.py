@@ -13,8 +13,10 @@ from frappe.tests import IntegrationTestCase
 
 from whatsapp_next.services import alerts, alerts_editor
 
-REPORT = "General Ledger"
-OTHER_REPORT = "Accounts Receivable"
+# Reports of Frappe's own, so the tests also run on a site without ERPNext: the report is never
+# run here, only named.
+REPORT = "ToDo"
+OTHER_REPORT = "Permitted Documents For User"
 COLUMNS = [{"label": "Account", "fieldname": "account", "fieldtype": "Data"}]
 ROWS = [{"account": "Cash"}, {"account": "Bank"}]
 
@@ -35,7 +37,7 @@ class TestAlertPrintFormat(IntegrationTestCase):
 				"name": name,
 				"print_format_for": "Report",
 				"report": report,
-				"module": "Accounts",
+				"module": "Desk",
 				"custom_format": 1,
 				"print_format_type": kind,
 				"html": html,
@@ -105,7 +107,7 @@ class TestAlertPrintFormat(IntegrationTestCase):
 			(content, file_name, mime, message_type),
 			(b"%PDF-x", "daily_sales.pdf", "application/pdf", "Document"),
 		)
-		self.assertIn("ALERT-ROWS=2 General Ledger", pages[0])
+		self.assertIn(f"ALERT-ROWS=2 {REPORT}", pages[0])
 		self.assertIn("LH-ALERT", pages[0])
 
 	def test_the_print_format_really_draws_the_rows(self):

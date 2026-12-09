@@ -56,6 +56,7 @@ class TestFunctionRunner(IntegrationTestCase):
 		self.assertEqual(fr.spec_of("_test_nope"), {})
 		self.assertEqual(fr.spec_of(None), {})
 
+	@requires_erpnext  # the run is built for a Customer
 	def test_merged_values_priority(self):
 		fc.save_values("_test_span", {"timespan": "today", "msg_result": {"en": "site en", "": "site all"}})
 		self.addCleanup(fc.save_values, "_test_span", {"timespan": "", "msg_result": ""})

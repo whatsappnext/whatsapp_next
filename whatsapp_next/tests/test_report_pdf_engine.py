@@ -15,7 +15,9 @@ from frappe.tests import IntegrationTestCase
 
 from whatsapp_next.services import html_to_pdf, report_file, report_render
 
-REPORT = "General Ledger"
+# Reports of Frappe's own, so the tests also run on a site without ERPNext: the report is never
+# run here, only named.
+REPORT = "ToDo"
 COLUMNS = [{"label": "A", "fieldname": "a", "fieldtype": "Data", "options": None, "index": 0}]
 ROWS = [{"a": "x"}, {"a": "y"}]
 
@@ -38,7 +40,7 @@ class TestReportPdfEngine(IntegrationTestCase):
 				"name": name,
 				"print_format_for": "Report",
 				"report": REPORT,
-				"module": "Accounts",
+				"module": "Desk",
 				"custom_format": 1,
 				"print_format_type": "Jinja",
 				"html": "<p>ROWS={{ data|length }}</p>",

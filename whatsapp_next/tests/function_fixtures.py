@@ -171,10 +171,12 @@ NEEDS_LINES = [
 OK_BODY = """frappe.flags.wa_result = {"error": None, "messages": [{"reply": "result_text", "type": "text", "text": "ok"}], "data": {}}
 """
 
+# a report of Frappe's own: the fixture also installs on a site without ERPNext
+PRINT_REPORT = "ToDo"
 PRINT_LINES = [
 	"@param  doc_name | Data | optional | source=command | The document",
 	"@reply  doc       | print | doctype=ToDo | The document printed",
-	"@reply  sheet     | report | report=General Ledger | The ledger",
+	f"@reply  sheet     | report | report={PRINT_REPORT} | The sheet",
 	"@reply  result_text | text |  | Result",
 ]
 PRINT_BODY = """frappe.flags.wa_result = {"error": None, "messages": [{"reply": "doc", "type": "print", "name": frappe.form_dict.get("doc_name"), "caption": "your document"}], "data": {}}

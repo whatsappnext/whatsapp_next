@@ -64,8 +64,9 @@ class TestCommandRouter(IntegrationTestCase):
 			"tdoc",
 			"_test_typed",
 			requires_linked_contact=1,
-			# without ERPNext there is no Customer: a party type every site has
-			allowed_party_types=[{"party_type": "Customer" if has_erpnext() else "User"}],
+			# without ERPNext there is no Customer, and the function serves no other type the site
+			# has: the command is left open to every type
+			allowed_party_types=[{"party_type": "Customer"}] if has_erpnext() else [],
 		)
 		cls.contact = ensure_contact("Router Linked Contact", P_LINKED)
 		# a site with real chats may already link this number to a customer through another
@@ -290,7 +291,10 @@ class TestCommandRouter(IntegrationTestCase):
 			return inbound_service.should_route("Text", text, True, enabled=True)
 
 		self.assertEqual(
-			[routed(t) for t in ("tping", "tping hello", "tبنق", "#tping", "tping ؟", "؟", "hello tping", "tpingx")],
+			[
+				routed(t)
+				for t in ("tping", "tping hello", "tبنق", "#tping", "tping ؟", "؟", "hello tping", "tpingx")
+			],
 			[True, True, True, True, False, False, False, False],
 		)
 
@@ -298,12 +302,18 @@ class TestCommandRouter(IntegrationTestCase):
 		"""Owner 2026-11-17: a linked number wrote «كشف» in a group and was told it is not linked;
 		the group's message carries no contact."""
 		group_message = frappe._dict(
-			phone_e164=P_LINKED, chat_jid="120363427813808210@g.us", is_group=1, contact=None, message_type="Text"
+			phone_e164=P_LINKED,
+			chat_jid="120363427813808210@g.us",
+			is_group=1,
+			contact=None,
+			message_type="Text",
 		)
 		sender = cr.sender_for(group_message)
 		self.assertEqual(sender.contact, self.contact)
 		self.assertTrue(sender.is_group)
-		self.assertIsNone(cr.sender_for({**group_message, "is_group": 0}).contact, "a direct chat keeps what was stored")
+		self.assertIsNone(
+			cr.sender_for({**group_message, "is_group": 0}).contact, "a direct chat keeps what was stored"
+		)
 
 	def test_a_synonym_of_several_words_is_read_whole(self):
 		"""Owner 2026-11-17: «كشف حساب» took «حساب» for the months and answered with an error."""

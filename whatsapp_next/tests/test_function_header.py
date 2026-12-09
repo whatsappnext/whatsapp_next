@@ -12,6 +12,7 @@ from frappe.utils import add_days, get_first_day, get_year_start, getdate, nowda
 from whatsapp_next.services import function_header as fh
 from whatsapp_next.services.function_runner import Sender
 from whatsapp_next.tests import function_fixtures as ff
+from whatsapp_next.tests.conftest_frappe import requires_erpnext
 
 
 def _parse_fixture_function_header(key: str) -> dict:
@@ -160,6 +161,7 @@ class TestFunctionHeader(IntegrationTestCase):
 		self.assertEqual([v["name"] for v in fh.vars_for(spec, "msg_result")], ["echo", "party"])
 		self.assertEqual([v["name"] for v in fh.vars_for(spec, "other")], ["party"])
 
+	@requires_erpnext  # the parameters are built for a Customer
 	def test_build_params(self):
 		spec = _parse_fixture_function_header("_test_span")
 		customer = Sender("+967784499996", None, None, None, party_type="Customer", party_name="CUST-1")

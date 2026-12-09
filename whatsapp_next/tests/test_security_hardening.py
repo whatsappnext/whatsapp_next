@@ -16,7 +16,7 @@ from whatsapp_next.api.v1 import quick_send as quick_send_api
 from whatsapp_next.api.v1 import simulator as simulator_api
 from whatsapp_next.exceptions import WAPermissionError, WAValidationError
 from whatsapp_next.services import attachments, permissions, quick_send, read_layer, templates
-from whatsapp_next.tests.conftest_frappe import as_user, ensure_contact
+from whatsapp_next.tests.conftest_frappe import as_user, ensure_contact, first_record
 
 PREFIX = "WA SecTest"
 
@@ -138,7 +138,7 @@ class TestUserComposedMessages(IntegrationTestCase):
 
 class TestSimulatorImpersonation(IntegrationTestCase):
 	def setUp(self):
-		customer = frappe.db.get_value("Customer", {}, "name")
+		customer = first_record("Customer")
 		if not customer:
 			self.skipTest("no Customer on this site")
 		self.contact = ensure_contact(f"{PREFIX} Party", phone="+967777999579")
